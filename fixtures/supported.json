@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "policies": [
+    {
+      "operation": "transfer",
+      "claim_source": "ui",
+      "requires": [
+        {
+          "kind": "buyer_connected",
+          "source": "provider"
+        },
+        {
+          "kind": "credit_committed",
+          "source": "ledger"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "source": "provider",
+      "tenant": "agency-a",
+      "operation": "transfer",
+      "from": "2026-01-01T00:00:00Z",
+      "through": "2026-01-01T01:00:00Z"
+    },
+    {
+      "source": "ledger",
+      "tenant": "agency-a",
+      "operation": "transfer",
+      "from": "2026-01-01T00:00:00Z",
+      "through": "2026-01-01T01:00:00Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c-1",
+      "source": "ui",
+      "tenant": "agency-a",
+      "operation": "transfer",
+      "correlation": "op-1",
+      "started_at": "2026-01-01T00:01:00Z",
+      "claimed_at": "2026-01-01T00:02:00Z"
+    }
+  ],
+  "receipts": [
+    {
+      "source": "provider",
+      "tenant": "agency-a",
+      "operation": "transfer",
+      "correlation": "op-1",
+      "kind": "buyer_connected",
+      "effect_id": "p-1",
+      "committed_at": "2026-01-01T00:01:40Z"
+    },
+    {
+      "source": "ledger",
+      "tenant": "agency-a",
+      "operation": "transfer",
+      "correlation": "op-1",
+      "kind": "credit_committed",
+      "effect_id": "l-1",
+      "committed_at": "2026-01-01T00:01:59Z"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+name: Ghost Success Detector
+description: Audit synthetic or sanitized success claims against independently supplied durable receipts.
+inputs:
+  manifest:
+    description: Path to a JSON evidence manifest within the checked-out workspace.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Reconcile evidence
+      shell: bash
+      env:
+        GHOST_MANIFEST: ${{ inputs.manifest }}
+      run: bash "${GITHUB_ACTION_PATH}/run-action.sh"
